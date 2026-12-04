@@ -5,8 +5,8 @@ class Solution(object):
         :type needle: str
         :rtype: int
         """
-        for i in range(len(haystack)):
-            if needle in haystack:
-                return haystack.index(needle)
-        return -1
+        # for i in range(len(haystack)):
+        #     if needle in haystack:
+        return haystack.find(needle)
+        # return -1
         
