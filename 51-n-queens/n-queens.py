@@ -1,22 +1,18 @@
 class Solution(object):
     def backtrack(self,row,cols,diags,antidiags,boards,n,game):
         if row==n:
-            # //add current game to boards
             board=["".join(r) for r in game]
             boards.append(board)
-            return 
+            return
+        
+
         for col in range(n):
             if col in cols:
-             #queen cannot sit there
-             continue
-            
+                continue
             diag=col-row
-
             if diag in diags:
                 continue
-            
             antidiag=col+row
-
             if antidiag in antidiags:
                 continue
             
@@ -32,9 +28,7 @@ class Solution(object):
             diags.remove(diag)
             antidiags.remove(antidiag)
 
-            game[row][col] = "."
-
-
+            game[row][col]="."
 
     def solveNQueens(self, n):
         """
@@ -46,9 +40,7 @@ class Solution(object):
         diags=set()
         antidiags=set()
 
-        game = [['.' for _ in range(n)] for _ in range(n)]
+        game=[["." for _ in range(n)] for _ in range(n)]
 
         self.backtrack(0,cols,diags,antidiags,boards,n,game)
         return boards
-        # return game
-        
