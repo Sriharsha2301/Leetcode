@@ -1,10 +1,9 @@
 class Solution(object):
     def backtrack(self,row,cols,diags,antidiags,boards,n,game):
         if row==n:
-            board=["".join(r) for r in game]
+            board=["".join(r) for  r in game]
             boards.append(board)
             return
-        
 
         for col in range(n):
             if col in cols:
@@ -15,15 +14,15 @@ class Solution(object):
             antidiag=col+row
             if antidiag in antidiags:
                 continue
-            
+
             cols.add(col)
             diags.add(diag)
             antidiags.add(antidiag)
 
             game[row][col]="Q"
-
+           
             self.backtrack(row+1,cols,diags,antidiags,boards,n,game)
-
+                
             cols.remove(col)
             diags.remove(diag)
             antidiags.remove(antidiag)
@@ -35,12 +34,15 @@ class Solution(object):
         :type n: int
         :rtype: List[List[str]]
         """
+
         boards=[]
         cols=set()
         diags=set()
         antidiags=set()
 
-        game=[["." for _ in range(n)] for _ in range(n)]
+        game=[["." for _ in range(n)]for _ in range(n)]
+
 
         self.backtrack(0,cols,diags,antidiags,boards,n,game)
         return boards
+        
