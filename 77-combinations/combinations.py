@@ -11,17 +11,14 @@ class Solution(object):
             l.pop(len(l)-1)
 
 
+
     def combine(self, n, k):
         """
         :type n: int
         :type k: int
         :rtype: List[List[int]]
         """
-
-        result=[]
-        l=[]
-
+        result,l=[],[]
 
         self.backtrack(l,1,n,k,result)
         return result
-        
