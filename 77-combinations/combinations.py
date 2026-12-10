@@ -8,7 +8,7 @@ class Solution(object):
         for i in range(f,n+1):
             l.append(i)
             self.backtrack(l,i+1,n,k,result)
-            l.pop(len(l)-1)
+            l.pop()
 
 
 
