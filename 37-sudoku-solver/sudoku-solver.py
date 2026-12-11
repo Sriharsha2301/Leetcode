@@ -1,8 +1,8 @@
 class Solution(object):
     
     def backtrack(self,row,col,n,board,rows,cols,boxes):
-        # if self.solved:
-        #     return
+        if self.solved:
+            return
         if row == n:
             self.solved = True
             return
