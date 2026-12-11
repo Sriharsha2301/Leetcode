@@ -1,8 +1,6 @@
 class Solution(object):
     
     def backtrack(self,row,col,n,board,rows,cols,boxes):
-        if self.solved:
-            return
         if row == n:
             self.solved = True
             return
@@ -16,7 +14,7 @@ class Solution(object):
                     self.backtrack(row+1,0,n,board,rows,cols,boxes)
                 else:
                     self.backtrack(row,col+1,n,board,rows,cols,boxes)
-                return
+                # return
         else:
             for d in range(1,n+1):
                 if d in rows[row]:
