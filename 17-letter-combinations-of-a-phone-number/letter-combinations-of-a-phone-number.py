@@ -16,8 +16,8 @@ class Solution(object):
         :rtype: List[str]
         """
         res=[]
-        if len(digits)==0:
-            return res
+        # if len(digits)==0:
+        #     return res
         
         map={
             "2":"abc",
