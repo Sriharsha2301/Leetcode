@@ -11,23 +11,28 @@ class Solution(object):
         :type q: Optional[TreeNode]
         :rtype: bool
         """
-        if p is None and q is None:
-            return True
-        
-        if p is None or q is None:
-            return False
-        
-        if p.val!=q.val:
-            return False
-        
-        left=self.isSameTree(p.left,q.left)
+        stack=[]
+        stack.append(p)
+        stack.append(q)
 
-        if not left:
-            return False
+        while stack:
+            f=stack.pop()
+            s=stack.pop()
+            if f is None and s is None:
+                continue
+            
+            if f is None or s is None:
+                return False
+            
+            if f.val!=s.val:
+                return False
         
-        right=self.isSameTree(p.right,q.right)
+            stack.append(f.left)
+            stack.append(s.left)
 
-        if not right:
-            return False
-        return True   
+            stack.append(f.right)
+            stack.append(s.right)
+                
+                
+        return True
         
