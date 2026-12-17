@@ -1,8 +1,8 @@
 class Solution(object):
     def validateString(self,st):
         count=0
-        if st and st[0]==")":
-            return False
+        # if st and st[0]==")":
+        #     return False
         for i in range(len(st)):
 
             if st[i]=="(":
