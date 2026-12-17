@@ -13,16 +13,21 @@ class Solution(object):
         """
         if p is None and q is None:
             return True
+        
         if p is None or q is None:
             return False
+        
         if p.val!=q.val:
             return False
+        
         left=self.isSameTree(p.left,q.left)
+
+        if not left:
+            return False
+        
         right=self.isSameTree(p.right,q.right)
 
-
-
-
-        return (left and right)
-
-    
+        if not right:
+            return False
+        return True   
+        
