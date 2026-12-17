@@ -2,7 +2,7 @@ class Solution(object):
     def backtrack(self,idx,s,digits,res,map):
         if len(digits)==len(s):
             res.append("".join(s))
-            return 
+            return
         
         c=map[digits[idx]]
         for i in c:
@@ -16,9 +16,6 @@ class Solution(object):
         :rtype: List[str]
         """
         res=[]
-        # if len(digits)==0:
-        #     return res
-        
         map={
             "2":"abc",
             "3":"def",
@@ -29,6 +26,6 @@ class Solution(object):
             "8":"tuv",
             "9":"wxyz",
         }
-
+      
         self.backtrack(0,[],digits,res,map)
         return res
