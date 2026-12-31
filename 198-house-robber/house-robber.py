@@ -4,11 +4,13 @@ class Solution(object):
             return nums[0]
         if i==1:
             return max(nums[0],nums[1])
-
+        
         if i in cache:
             return cache[i]
-        cache[i]=max(nums[i]+self.dp(nums,i-2,cache) ,self.dp(nums,i-1,cache))
+        
+        cache[i]=max(nums[i]+self.dp(nums,i-2,cache),self.dp(nums,i-1,cache))
         return cache[i]
+
     def rob(self, nums):
         """
         :type nums: List[int]
@@ -16,5 +18,3 @@ class Solution(object):
         """
         cache={}
         return self.dp(nums,len(nums)-1,cache)
-       
-        
