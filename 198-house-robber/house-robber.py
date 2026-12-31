@@ -8,7 +8,7 @@ class Solution(object):
         if i in cache:
             return cache[i]
         
-        cache[i]=max(nums[i]+self.dp(nums,i-2,cache),self.dp(nums,i-1,cache))
+        cache[i]=max(self.dp(nums,i-1,cache),nums[i]+self.dp(nums,i-2,cache))
         return cache[i]
 
     def rob(self, nums):
